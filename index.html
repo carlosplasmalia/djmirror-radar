@@ -199,59 +199,153 @@
     .section-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
     .chart-wrap { position: relative; height: 290px; width: 100%; }
 
-    /* Channel Cards */
+    /* Channel Cards — Platform Color Themes (High-Contrast Dark Glass) */
     .channels-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .ch-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+      --plat-solid: var(--cyan);
+      --plat-bar: var(--cyan);
+      --plat-pill-bg: rgba(46, 230, 214, 0.16);
+      --plat-pill-fg: #ffffff;
+      --plat-pill-bd: rgba(46, 230, 214, 0.38);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
       position: relative;
+      overflow: hidden;
     }
-    .ch-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.18); box-shadow: 0 14px 36px rgba(0,0,0,0.38); }
-    .ch-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: var(--radius) var(--radius) 0 0; }
-    .ch-top { display: flex; align-items: center; gap: 12px; }
+    .ch-card:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45); }
+
+    /* YouTube -> Rojo intenso oscuro legible */
+    .ch-card.plat-youtube {
+      --plat-solid: #ff4d5e;
+      --plat-bar: linear-gradient(90deg, #ff0033, #ff5c6c);
+      --plat-pill-bg: rgba(255, 0, 51, 0.24);
+      --plat-pill-fg: #ffe4e8;
+      --plat-pill-bd: rgba(255, 77, 94, 0.48);
+      background: linear-gradient(160deg, rgba(96, 14, 26, 0.92) 0%, rgba(44, 11, 20, 0.95) 55%, rgba(19, 13, 24, 0.98) 100%);
+      border-color: rgba(255, 62, 82, 0.38);
+    }
+    .ch-card.plat-youtube:hover {
+      border-color: rgba(255, 88, 104, 0.72);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 0, 51, 0.16);
+    }
+
+    /* Facebook -> Azul corporativo oscuro legible */
+    .ch-card.plat-facebook {
+      --plat-solid: #60a5fa;
+      --plat-bar: linear-gradient(90deg, #1877f2, #60a5fa);
+      --plat-pill-bg: rgba(24, 119, 242, 0.28);
+      --plat-pill-fg: #e0effe;
+      --plat-pill-bd: rgba(96, 165, 250, 0.50);
+      background: linear-gradient(160deg, rgba(15, 48, 112, 0.92) 0%, rgba(13, 28, 68, 0.95) 55%, rgba(12, 18, 36, 0.98) 100%);
+      border-color: rgba(59, 130, 246, 0.42);
+    }
+    .ch-card.plat-facebook:hover {
+      border-color: rgba(96, 165, 250, 0.75);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 28px rgba(24, 119, 242, 0.18);
+    }
+
+    /* Instagram -> Morado / violeta oscuro legible */
+    .ch-card.plat-instagram {
+      --plat-solid: #d8b4fe;
+      --plat-bar: linear-gradient(90deg, #9333ea, #ec4899, #f59e0b);
+      --plat-pill-bg: rgba(168, 85, 247, 0.26);
+      --plat-pill-fg: #f3e8ff;
+      --plat-pill-bd: rgba(216, 180, 254, 0.48);
+      background: linear-gradient(160deg, rgba(84, 22, 118, 0.92) 0%, rgba(46, 15, 76, 0.95) 55%, rgba(20, 13, 36, 0.98) 100%);
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+    .ch-card.plat-instagram:hover {
+      border-color: rgba(216, 180, 254, 0.75);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 28px rgba(168, 85, 247, 0.18);
+    }
+
+    /* TikTok -> Turquesa neón / petróleo oscuro legible */
+    .ch-card.plat-tiktok {
+      --plat-solid: #25f4ee;
+      --plat-bar: linear-gradient(90deg, #25f4ee, #fe2c55);
+      --plat-pill-bg: rgba(37, 244, 238, 0.16);
+      --plat-pill-fg: #d9fffe;
+      --plat-pill-bd: rgba(37, 244, 238, 0.45);
+      background: linear-gradient(160deg, rgba(11, 64, 74, 0.92) 0%, rgba(20, 22, 48, 0.95) 56%, rgba(12, 15, 28, 0.98) 100%);
+      border-color: rgba(37, 244, 238, 0.38);
+    }
+    .ch-card.plat-tiktok:hover {
+      border-color: rgba(37, 244, 238, 0.72);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 28px rgba(37, 244, 238, 0.16);
+    }
+
+    .ch-accent { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--plat-bar); }
+    .ch-top { display: flex; align-items: flex-start; gap: 12px; }
+    .ch-avatar-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
     .ch-avatar {
-      width: 48px; height: 48px; border-radius: 14px; object-fit: cover; flex-shrink: 0;
-      background: #1a213b; border: 1px solid var(--border);
+      width: 48px; height: 48px; border-radius: 14px; object-fit: cover; display: block;
+      background: #101629; border: 1px solid rgba(255, 255, 255, 0.18);
     }
     .ch-avatar-fallback {
-      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 14px;
       display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #070911;
     }
+    .ch-avatar-plat {
+      position: absolute; right: -4px; bottom: -4px;
+      width: 21px; height: 21px; border-radius: 7px;
+      display: grid; place-items: center;
+      border: 2px solid #0b0f1d;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .ch-avatar-plat svg { width: 12px; height: 12px; display: block; }
     .ch-meta { min-width: 0; flex: 1; }
-    .ch-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ch-handle { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+    .ch-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ch-name { font-size: 15px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .plat-badge {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding: 4px 9px; border-radius: 9px;
+      font-size: 11px; font-weight: 800; letter-spacing: .02em;
+      background: var(--plat-pill-bg); color: var(--plat-pill-fg);
+      border: 1px solid var(--plat-pill-bd);
+    }
+    .plat-badge svg { width: 14px; height: 14px; flex-shrink: 0; display: block; }
+    .ch-handle { font-size: 12px; color: #d5def6; display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
-    .pill-owner-0 { background: rgba(46,230,214,0.13); color: var(--cyan); }
-    .pill-owner-1 { background: rgba(255,200,61,0.15); color: var(--gold); }
-    .pill-ok { background: rgba(52,211,153,0.14); color: var(--green); }
-    .pill-warn { background: rgba(255,200,61,0.15); color: var(--gold); }
-    .pill-launch { background: rgba(139,108,255,0.18); color: #c4b5fd; }
+    .pill-owner-0 { background: rgba(7, 10, 20, 0.55); color: #67f3e6; border: 1px solid rgba(46, 230, 214, 0.30); }
+    .pill-owner-1 { background: rgba(7, 10, 20, 0.55); color: #ffd666; border: 1px solid rgba(255, 200, 61, 0.32); }
+    .pill-ok { background: rgba(7, 10, 20, 0.55); color: #5eead4; border: 1px solid rgba(52, 211, 153, 0.34); }
+    .pill-warn { background: rgba(7, 10, 20, 0.55); color: #fde047; border: 1px solid rgba(255, 200, 61, 0.36); }
+    .pill-launch { background: rgba(7, 10, 20, 0.55); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.36); }
 
     .ch-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .st-box {
-      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
+      background: rgba(6, 9, 18, 0.52); border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 11px; padding: 9px 8px; text-align: center;
     }
-    .st-num { font-size: 16px; font-weight: 800; }
-    .st-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+    .st-num { font-size: 16px; font-weight: 800; color: #ffffff; }
+    .st-lbl { font-size: 10px; color: #cbd5f5; text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; font-weight: 600; }
 
-    .spark-row { display: flex; align-items: flex-end; gap: 4px; height: 34px; padding: 4px 2px 0; }
+    .spark-row {
+      display: flex; align-items: flex-end; gap: 4px; height: 36px;
+      padding: 6px 8px 4px; border-radius: 10px;
+      background: rgba(6, 9, 18, 0.38); border: 1px solid rgba(255, 255, 255, 0.07);
+    }
     .spark-bar {
-      flex: 1; border-radius: 4px 4px 2px 2px; min-height: 4px; opacity: 0.85;
+      flex: 1; border-radius: 4px 4px 2px 2px; min-height: 4px; opacity: 0.92;
       transition: opacity .15s, transform .15s;
     }
     .spark-bar:hover { opacity: 1; transform: scaleY(1.08); }
-    .spark-caption { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+    .spark-caption { font-size: 11px; color: #d5def6; display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 500; }
 
     .ch-foot {
-      border-top: 1px solid var(--border); padding-top: 10px;
-      font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 10px;
+      font-size: 12px; color: #d5def6; display: flex; flex-direction: column; gap: 4px;
     }
-    .ch-foot strong { color: var(--text); font-weight: 600; }
+    .ch-foot strong { color: #ffffff; font-weight: 700; }
 
     /* Video Gallery */
     .video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -265,9 +359,11 @@
     .vid-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
     .vid-badge {
       position: absolute; top: 8px; left: 8px;
-      padding: 3px 8px; border-radius: 7px; font-size: 10px; font-weight: 800; letter-spacing: .04em;
-      background: rgba(7, 9, 17, 0.82); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.14);
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 7px; font-size: 10px; font-weight: 800; letter-spacing: .04em;
+      background: rgba(7, 9, 17, 0.86); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.16);
     }
+    .vid-badge svg { width: 12px; height: 12px; flex-shrink: 0; display: block; }
     .vid-dur {
       position: absolute; bottom: 8px; right: 8px;
       padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700;
@@ -660,18 +756,69 @@
       };
     }
 
+    const PLATFORM_META = {
+      youtube: {
+        cls: 'plat-youtube',
+        label: 'YouTube',
+        chipBg: '#ff0033',
+        barColor: '#ff5c6c',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff2e43" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8z"/><path fill="#ffffff" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>`,
+        svgMono: `<svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M9.5 16V8l7 4-7 4z"/></svg>`,
+      },
+      facebook: {
+        cls: 'plat-facebook',
+        label: 'Facebook',
+        chipBg: '#1877f2',
+        barColor: '#60a5fa',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path fill="#ffffff" d="M15.12 15.2l.48-3.14h-3.01v-2.04c0-.86.42-1.7 1.77-1.7h1.37V5.65s-1.24-.21-2.43-.21c-2.48 0-4.1 1.5-4.1 4.23v2.39H6.44v3.14H9.2v7.59a11.1 11.1 0 0 0 3.39 0V15.2h2.53z"/></svg>`,
+        svgMono: `<svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M14.5 14h2.2l.4-2.8h-2.6V9.5c0-.8.3-1.4 1.5-1.4H17V5.6c-.4-.1-1.3-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v1.9H8.5V14h2.4v7h3.6v-7z"/></svg>`,
+      },
+      instagram: {
+        cls: 'plat-instagram',
+        label: 'Instagram',
+        chipBg: '#a855f7',
+        barColor: '#d8b4fe',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.6" fill="#c026d3"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="3.8" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.1" fill="#ffffff"/></svg>`,
+        svgMono: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="#ffffff" stroke="none"/></svg>`,
+      },
+      tiktok: {
+        cls: 'plat-tiktok',
+        label: 'TikTok',
+        chipBg: '#0f172a',
+        barColor: '#25f4ee',
+        svg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25f4ee" d="M16.2 5.2V3h-3.1v11.9a2.6 2.6 0 1 1-2.2-2.57V9.18a5.75 5.75 0 1 0 5.3 5.72V9.12a6.9 6.9 0 0 0 4 1.28V7.35a3.95 3.95 0 0 1-4-2.15z" transform="translate(-0.7,-0.5)"/><path fill="#fe2c55" d="M16.9 5.7V3.5h-3.1v11.9a2.6 2.6 0 1 1-2.2-2.57V9.68a5.75 5.75 0 1 0 5.3 5.72V9.62a6.9 6.9 0 0 0 4 1.28V7.85a3.95 3.95 0 0 1-4-2.15z" transform="translate(0.6,0.5)"/><path fill="#ffffff" d="M16.5 5.4V3.2h-3.1v11.9a2.6 2.6 0 1 1-2.2-2.57V9.38a5.75 5.75 0 1 0 5.3 5.72V9.32a6.9 6.9 0 0 0 4 1.28V7.55a3.95 3.95 0 0 1-4-2.15z"/></svg>`,
+        svgMono: `<svg viewBox="0 0 24 24" fill="#25f4ee" aria-hidden="true"><path d="M16.5 5.4V3.2h-3.1v11.9a2.6 2.6 0 1 1-2.2-2.57V9.38a5.75 5.75 0 1 0 5.3 5.72V9.32a6.9 6.9 0 0 0 4 1.28V7.55a3.95 3.95 0 0 1-4-2.15z"/></svg>`,
+      },
+    };
+
+    function getPlatformMeta(platformStr) {
+      const p = String(platformStr || '').toLowerCase();
+      if (p.includes('youtube')) return PLATFORM_META.youtube;
+      if (p.includes('facebook') || p === 'fb') return PLATFORM_META.facebook;
+      if (p.includes('instagram') || p === 'ig') return PLATFORM_META.instagram;
+      if (p.includes('tiktok')) return PLATFORM_META.tiktok;
+      return PLATFORM_META.youtube;
+    }
+
     function renderChannels() {
       const chs = filteredChannels();
       document.getElementById('channelCountNote').textContent = `${chs.length} canal(es) conectados`;
       document.getElementById('channelsGrid').innerHTML = chs.map((c) => {
+        const pm = getPlatformMeta(c.platform);
         const spark = c.recent_spark || [];
         const maxS = Math.max(...spark, 1);
         const bars = spark.length
-          ? spark.map((v) => `<div class="spark-bar" title="${fmt(v)} vistas" style="height:${Math.max(12, Math.round((v / maxS) * 100))}%;background:${c.accent}"></div>`).join('')
-          : `<div style="font-size:11px;color:var(--muted);padding-top:10px">${esc(c.spark_note || 'Sin histórico de piezas aún (en estreno)')}</div>`;
-        const avatarHtml = c.avatar
+          ? spark.map((v) => `<div class="spark-bar" title="${fmt(v)} vistas" style="height:${Math.max(12, Math.round((v / maxS) * 100))}%;background:${pm.barColor}"></div>`).join('')
+          : `<div style="font-size:11px;color:#cbd5f5;padding-top:6px">${esc(c.spark_note || 'Sin histórico de piezas aún (en estreno)')}</div>`;
+        const avatarInner = c.avatar
           ? `<img class="ch-avatar" src="${esc(c.avatar)}" alt="${esc(c.name)}" loading="lazy" />`
-          : `<div class="ch-avatar-fallback" style="background:${c.accent}">${esc(c.name.slice(0,2).toUpperCase())}</div>`;
+          : `<div class="ch-avatar-fallback" style="background:${pm.barColor}">${esc(c.name.slice(0,2).toUpperCase())}</div>`;
+        const avatarHtml = `
+          <div class="ch-avatar-wrap">
+            ${avatarInner}
+            <span class="ch-avatar-plat" style="background:${pm.chipBg}" title="${esc(pm.label)}">${pm.svgMono}</span>
+          </div>
+        `;
         const pillCls = c.status_level === 'ok' ? 'pill-ok' : c.status_level === 'warn' ? 'pill-warn' : 'pill-launch';
         const ownerIdx = Math.max(0, OWNERS.indexOf(c.owner)) % 2;
         const hasCustom = !!c.custom_stat_label;
@@ -679,12 +826,15 @@
         const retLbl = hasCustom ? c.custom_stat_label : (c.avg_retention_pct ? 'Retención' : 'Med. Short');
         const viewsText = c.views_unavailable && !c.views ? '—' : fmt(c.views);
         return `
-          <article class="ch-card">
-            <div class="ch-accent" style="background:${c.accent}"></div>
+          <article class="ch-card ${pm.cls}">
+            <div class="ch-accent"></div>
             <div class="ch-top">
               ${avatarHtml}
               <div class="ch-meta">
-                <div class="ch-name"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a></div>
+                <div class="ch-head-row">
+                  <div class="ch-name"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} ↗</a></div>
+                  <span class="plat-badge">${pm.svg}<span>${esc(pm.label)}</span></span>
+                </div>
                 <div class="ch-handle">
                   <span>${esc(c.handle)}</span>
                   <span class="pill pill-owner-${ownerIdx}">${esc(c.owner)}</span>
@@ -696,7 +846,7 @@
               <div class="st-box"><div class="st-num mono">${fmt(c.subs)}</div><div class="st-lbl">Subs</div></div>
               <div class="st-box"><div class="st-num mono">${viewsText}</div><div class="st-lbl">Vistas</div></div>
               <div class="st-box"><div class="st-num mono">${fmt(c.videos)}</div><div class="st-lbl">Piezas</div></div>
-              <div class="st-box"><div class="st-num mono" style="color:${c.accent}">${retText}</div><div class="st-lbl">${esc(retLbl)}</div></div>
+              <div class="st-box"><div class="st-num mono" style="color:${pm.barColor}">${retText}</div><div class="st-lbl">${esc(retLbl)}</div></div>
             </div>
             <div>
               <div class="spark-caption"><span>Últimas piezas</span><span>${c.median_short_views ? 'Mediana Short: ' + fmt(c.median_short_views) + ' v' : esc(c.lang)}</span></div>
@@ -728,11 +878,13 @@
         el.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:12px 0">No hay piezas publicadas para este filtro todavía.</div>`;
         return;
       }
-      el.innerHTML = list.map((v) => `
+      el.innerHTML = list.map((v) => {
+        const pm = getPlatformMeta(v.platform);
+        return `
         <a class="vid-card" href="${esc(v.url)}" target="_blank" rel="noopener">
           <div class="vid-thumb-wrap">
             ${v.thumb ? `<img class="vid-thumb" src="${esc(v.thumb)}" alt="${esc(v.title)}" loading="lazy" />` : ''}
-            <span class="vid-badge">${esc(v.format.toUpperCase())} · ${esc(v.handle)}</span>
+            <span class="vid-badge">${pm.svg}<span>${esc(v.format.toUpperCase())} · ${esc(v.handle)}</span></span>
             <span class="vid-dur mono">${fmtDur(v.duration_s)}</span>
           </div>
           <div class="vid-body">
@@ -743,7 +895,8 @@
             </div>
           </div>
         </a>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderOps() {
